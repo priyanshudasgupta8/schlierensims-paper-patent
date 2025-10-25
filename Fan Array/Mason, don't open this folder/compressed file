@@ -1,0 +1,189 @@
+import controlP5.*; // import ControlP5 Library
+import processing.serial.*;
+import java.util.*; 
+import java.awt.Color;
+
+ArrayList<Integer> List = new ArrayList<Integer>();
+Button[] buttons = new Button[96];
+Serial port;
+ControlP5 cp5; 
+PFont font;
+
+void setup(){
+  size(800, 500);
+  printArray(Serial.list());
+  cp5 = new ControlP5(this);
+  font = createFont("calibri light bold", 30);
+  textFont(font);
+  text("FAN ARRAY CONTROL", 100, 30);
+  
+  font = createFont("calibri light bold", 20);
+  textFont(font);
+  text("PICK A FAN:", 40, 70);
+  
+  font = createFont("calibri light bold", 10);
+  textFont(font);
+  text("Click on a fan to select it", 40, 80);
+  
+  font = createFont("calibri light bold", 15);
+  int x = 0, y = 100, index = 1;
+  
+  for (int i = 0; i < buttons.length; i++) {
+      if (i % 8 == 0 && i != 0) { 
+          x = 0;
+          y += 25;
+      }
+      buttons[i] = cp5.addButton("n" + (index++))
+                    .setCaptionLabel("-")
+                    .setPosition(x, y)
+                    .setSize(25, 25)
+                    .setFont(font);
+      x += 25;
+  }
+  
+  font = createFont("calibri light bold", 25);
+  textFont(font);
+  text("ENTER SPEED (0-100):", 275, 80);
+  
+  font = createFont("calibri light bold", 15);
+  cp5.addTextfield("Speed")
+     .setPosition(280, 100)
+     .setSize(200, 40)
+     .setFont(font)
+     .setFocus(true)
+     .setColor(color(255, 0, 0));
+     
+  font = createFont("calibri light bold", 50);
+  cp5.addButton("SEND")
+     .setPosition(500, 300)
+     .setSize(150, 100)
+     .getCaptionLabel()
+     .setFont(font)
+     .align(ControlP5.CENTER, ControlP5.CENTER);
+}
+
+void draw(){
+}
+
+void updateButton(int index) {
+  int speed = int(cp5.get(Textfield.class, "Speed").getText());
+  List.add(index);
+  List.add(speed);
+  buttons[index - 1].setCaptionLabel(cp5.get(Textfield.class, "Speed").getText());
+  
+  if (speed > 80) {
+    buttons[index - 1].setColorBackground(color(255, 0, 255));
+  } else if (speed > 60) {
+    buttons[index - 1].setColorBackground(color(255, 0, 0));
+  } else if (speed > 40) {
+    buttons[index - 1].setColorBackground(color(255, 255, 0));
+  } else if (speed > 20) {
+    buttons[index - 1].setColorBackground(color(0, 255, 0));
+  } else if (speed > 0) {
+    buttons[index - 1].setColorBackground(color(0, 0, 255));
+  }
+}
+
+void n1() { updateButton(1); }
+void n2() { updateButton(2); }
+void n3() { updateButton(3); }
+void n4() { updateButton(4); }
+void n5() { updateButton(5); }
+void n6() { updateButton(6); }
+void n7() { updateButton(7); }
+void n8() { updateButton(8); }
+void n9() { updateButton(9); }
+void n10() { updateButton(10); }
+void n11() { updateButton(11); }
+void n12() { updateButton(12); }
+void n13() { updateButton(13); }
+void n14() { updateButton(14); }
+void n15() { updateButton(15); }
+void n16() { updateButton(16); }
+void n17() { updateButton(17); }
+void n18() { updateButton(18); }
+void n19() { updateButton(19); }
+void n20() { updateButton(20); }
+void n21() { updateButton(21); }
+void n22() { updateButton(22); }
+void n23() { updateButton(23); }
+void n24() { updateButton(24); }
+void n25() { updateButton(25); }
+void n26() { updateButton(26); }
+void n27() { updateButton(27); }
+void n28() { updateButton(28); }
+void n29() { updateButton(29); }
+void n30() { updateButton(30); }
+void n31() { updateButton(31); }
+void n32() { updateButton(32); }
+void n33() { updateButton(33); }
+void n34() { updateButton(34); }
+void n35() { updateButton(35); }
+void n36() { updateButton(36); }
+void n37() { updateButton(37); }
+void n38() { updateButton(38); }
+void n39() { updateButton(39); }
+void n40() { updateButton(40); }
+void n41() { updateButton(41); }
+void n42() { updateButton(42); }
+void n43() { updateButton(43); }
+void n44() { updateButton(44); }
+void n45() { updateButton(45); }
+void n46() { updateButton(46); }
+void n47() { updateButton(47); }
+void n48() { updateButton(48); }
+void n49() { updateButton(49); }
+void n50() { updateButton(50); }
+void n51() { updateButton(51); }
+void n52() { updateButton(52); }
+void n53() { updateButton(53); }
+void n54() { updateButton(54); }
+void n55() { updateButton(55); }
+void n56() { updateButton(56); }
+void n57() { updateButton(57); }
+void n58() { updateButton(58); }
+void n59() { updateButton(59); }
+void n60() { updateButton(60); }
+void n61() { updateButton(61); }
+void n62() { updateButton(62); }
+void n63() { updateButton(63); }
+void n64() { updateButton(64); }
+void n65() { updateButton(65); }
+void n66() { updateButton(66); }
+void n67() { updateButton(67); }
+void n68() { updateButton(68); }
+void n69() { updateButton(69); }
+void n70() { updateButton(70); }
+void n71() { updateButton(71); }
+void n72() { updateButton(72); }
+void n73() { updateButton(73); }
+void n74() { updateButton(74); }
+void n75() { updateButton(75); }
+void n76() { updateButton(76); }
+void n77() { updateButton(77); }
+void n78() { updateButton(78); }
+void n79() { updateButton(79); }
+void n80() { updateButton(80); }
+void n81() { updateButton(81); }
+void n82() { updateButton(82); }
+void n83() { updateButton(83); }
+void n84() { updateButton(84); }
+void n85() { updateButton(85); }
+void n86() { updateButton(86); }
+void n87() { updateButton(87); }
+void n88() { updateButton(88); }
+void n89() { updateButton(89); }
+void n90() { updateButton(90); }
+void n91() { updateButton(91); }
+void n92() { updateButton(92); }
+void n93() { updateButton(93); }
+void n94() { updateButton(94); }
+void n95() { updateButton(95); }
+void n96() { updateButton(96); }
+
+void SEND(){
+  for(int i = 0; i < List.size(); i += 2){
+    println(List.get(i) + "," + List.get(i + 1));
+  }
+  List.clear();
+}

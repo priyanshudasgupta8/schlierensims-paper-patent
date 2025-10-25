@@ -1,0 +1,77 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Processing App</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .video-container {
+            width: 80%;
+            height: 70%;
+            overflow: hidden;
+            background-color: black;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            width: 80%;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        input[type="range"] {
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        <img src="{{ url_for('video_feed') }}" id="videoFeed">
+    </div>
+    <div class="controls">
+        <button onclick="startVideo()">Start</button>
+        <button onclick="toggleMode()">Switch to Black & White</button>
+        <button onclick="toggleTracking()">Enable Tracking</button>
+        <input type="range" id="fpsSlider" min="30" max="120" value="60" oninput="updateFPS(this.value)">
+    </div>
+
+    <script>
+        let mode = 'color_map';
+        let tracking = false;
+        let video = document.getElementById('videoFeed');
+
+        function startVideo() {
+            video.src = "{{ url_for('video_feed') }}";
+        }
+
+        function toggleMode() {
+            fetch('/toggle_mode');
+        }
+
+        function toggleTracking() {
+            fetch('/toggle_tracking');
+        }
+
+        function updateFPS(value) {
+            console.log("FPS updated to: " + value);
+        }
+    </script>
+</body>
+</html>
